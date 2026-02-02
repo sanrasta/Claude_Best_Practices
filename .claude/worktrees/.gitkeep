@@ -1,0 +1,23 @@
+# Git Worktrees Directory
+
+This directory is used for parallel Claude sessions.
+
+## Usage
+
+Create a new worktree:
+```bash
+git worktree add .claude/worktrees/feature-name origin/main
+cd .claude/worktrees/feature-name && claude
+```
+
+List worktrees:
+```bash
+git worktree list
+```
+
+Remove a worktree:
+```bash
+git worktree remove .claude/worktrees/feature-name
+```
+
+Note: Each worktree runs its own independent Claude session.

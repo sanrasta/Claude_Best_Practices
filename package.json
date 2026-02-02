@@ -1,0 +1,18 @@
+{
+  "name": "claude-code-best-practices",
+  "version": "1.0.0",
+  "description": "A comprehensive template for maximizing productivity with Claude Code",
+  "scripts": {
+    "start": "npx serve -l 3000",
+    "dev": "npx live-server --port=3000 --open=index.html"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "ai",
+    "productivity",
+    "template"
+  ],
+  "author": "",
+  "license": "MIT"
+}

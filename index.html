@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code Mastery | The Definitive Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- GSAP Core + Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <style>
+    :root {
+      --bg-void: #000000;
+      --bg-deep: #050508;
+      --bg-surface: #0a0a0f;
+      --bg-elevated: #12121a;
+      --bg-card: #16161f;
+      --bg-card-hover: #1c1c28;
+      
+      --text-primary: #ffffff;
+      --text-secondary: #b4b4c7;
+      --text-tertiary: #6b6b80;
+      --text-muted: #45455a;
+      
+      --accent-primary: #6366f1;
+      --accent-secondary: #8b5cf6;
+      --accent-tertiary: #a855f7;
+      --accent-glow: rgba(99, 102, 241, 0.4);
+      
+      --gradient-hero: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+      --gradient-card: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.05) 100%);
+      --gradient-text: linear-gradient(135deg, #ffffff 0%, #b4b4c7 100%);
+      
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --border-medium: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(99, 102, 241, 0.3);
+      
+      --shadow-glow: 0 0 60px rgba(99, 102, 241, 0.15);
+      --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+      
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Custom cursor */
+    .custom-cursor {
+      position: fixed;
+      width: 32px;
+      height: 32px;
+      pointer-events: none;
+      z-index: 9999;
+      top: 0;
+      left: 0;
+      margin-left: -16px;
+      margin-top: -16px;
+      opacity: 0;
+      will-change: left, top;
+    }
+
+    .custom-cursor-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.15s ease-out;
+    }
+
+    .custom-cursor-inner::before,
+    .custom-cursor-inner::after {
+      content: '';
+      position: absolute;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+
+    .custom-cursor-inner::before {
+      width: 2px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .custom-cursor-inner::after {
+      width: 100%;
+      height: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    body:hover .custom-cursor {
+      opacity: 1;
+    }
+
+    body, body * {
+      cursor: none !important;
+    }
+
+    /* Cursor hover state - transforms + into x */
+    .custom-cursor.hovering .custom-cursor-inner {
+      transform: rotate(45deg);
+    }
+
+    .custom-cursor.hovering .custom-cursor-inner::before,
+    .custom-cursor.hovering .custom-cursor-inner::after {
+      background: var(--accent-primary);
+      box-shadow: 0 0 10px var(--accent-primary);
+    }
+
+    /* Cursor follower (glow) */
+    .cursor-follower {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    body:hover .cursor-follower {
+      opacity: 1;
+    }
+
+    /* Ambient Background */
+    .ambient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.4;
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: var(--accent-primary);
+      top: -200px;
+      right: -200px;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: var(--accent-tertiary);
+      bottom: -150px;
+      left: -150px;
+    }
+
+    .orb-3 {
+      width: 400px;
+      height: 400px;
+      background: #ec4899;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.2;
+    }
+
+    /* Grid overlay */
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 20px 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      transform: translateY(-100%);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--gradient-hero);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .nav-logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links li {
+      overflow: hidden;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s;
+      display: inline-block;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      opacity: 0;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero h1 .line-inner {
+      display: block;
+      transform: translateY(100%);
+    }
+
+    .hero h1 .gradient-text {
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.35rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin-bottom: 48px;
+      font-weight: 300;
+      opacity: 0;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.3s var(--ease-out-expo);
+      cursor: pointer;
+      border: none;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .btn-primary {
+      background: var(--gradient-hero);
+      color: white;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 80px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-medium);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card);
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+    }
+
+    .scroll-indicator span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .scroll-indicator .arrow {
+      width: 20px;
+      height: 30px;
+      border: 2px solid var(--text-muted);
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .scroll-indicator .arrow::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      width: 4px;
+      height: 8px;
+      background: var(--text-muted);
+      border-radius: 2px;
+      transform: translateX(-50%);
+    }
+
+    /* Philosophy Section */
+    .philosophy {
+      padding: 160px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 80px;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+      opacity: 0;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title .word {
+      display: inline-block;
+      overflow: hidden;
+    }
+
+    .section-title .word-inner {
+      display: inline-block;
+    }
+
+    .section-description {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+      opacity: 0;
+    }
+
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .philosophy-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .philosophy-grid { grid-template-columns: 1fr; }
+    }
+
+    .philosophy-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 40px;
+      transition: all 0.4s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .philosophy-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .philosophy-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .philosophy-card:hover::before {
+      opacity: 1;
+    }
+
+    .philosophy-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+
+    .philosophy-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .philosophy-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Principles Section */
+    .principles {
+      padding: 160px 0;
+      background: var(--bg-deep);
+      position: relative;
+    }
+
+    .principles::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+    }
+
+    .principle-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .principle-item:last-child {
+      border-bottom: none;
+    }
+
+    .principle-item:nth-child(even) {
+      direction: rtl;
+    }
+
+    .principle-item:nth-child(even) > * {
+      direction: ltr;
+    }
+
+    @media (max-width: 1024px) {
+      .principle-item {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .principle-item:nth-child(even) {
+        direction: ltr;
+      }
+    }
+
+    .principle-content {
+      max-width: 560px;
+    }
+
+    .principle-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 5rem;
+      font-weight: 700;
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .principle-content h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .principle-content .lead {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .principle-content .theory {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .theory-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theory p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .principle-visual {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .terminal-dot.red { background: #ff5f57; }
+    .terminal-dot.yellow { background: #febc2e; }
+    .terminal-dot.green { background: #28c840; }
+
+    .terminal-title {
+      margin-left: 12px;
+      color: var(--text-tertiary);
+      font-size: 0.85rem;
+    }
+
+    .terminal-body {
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .terminal-body .command {
+      color: #22c55e;
+    }
+
+    .terminal-body .output {
+      color: var(--text-tertiary);
+    }
+
+    .terminal-body .highlight {
+      color: var(--accent-primary);
+    }
+
+    .terminal-body .comment {
+      color: var(--text-muted);
+    }
+
+    /* Typing cursor */
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--accent-primary);
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+      vertical-align: text-bottom;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Deep Dive Section */
+    .deep-dive {
+      padding: 160px 0;
+    }
+
+    .accordion {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .accordion-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      background: var(--bg-card);
+      transition: all 0.3s var(--ease-out-expo);
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    .accordion-item:hover {
+      border-color: var(--border-medium);
+    }
+
+    .accordion-header {
+      padding: 24px 32px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-header h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .accordion-header h4 span {
+      font-size: 1.5rem;
+    }
+
+    .accordion-toggle {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: var(--text-tertiary);
+      transition: all 0.3s;
+    }
+
+    .accordion-item.active .accordion-toggle {
+      transform: rotate(45deg);
+      background: var(--accent-primary);
+      color: white;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s var(--ease-out-expo);
+    }
+
+    .accordion-item.active .accordion-content {
+      max-height: 1000px;
+    }
+
+    .accordion-body {
+      padding: 0 32px 32px;
+      color: var(--text-secondary);
+    }
+
+    .accordion-body h5 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 24px 0 12px;
+    }
+
+    .accordion-body h5:first-child {
+      margin-top: 0;
+    }
+
+    .accordion-body p {
+      margin-bottom: 16px;
+    }
+
+    .accordion-body ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .accordion-body li {
+      padding: 8px 0 8px 24px;
+      position: relative;
+    }
+
+    .accordion-body li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent-primary);
+    }
+
+    .accordion-body code {
+      background: var(--bg-elevated);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent-primary);
+    }
+
+    /* Template Files */
+    .template-section {
+      padding: 160px 0;
+      background: var(--bg-deep);
+    }
+
+    .file-tree {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    .file-tree-header {
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .file-tree-header h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .file-tree-body {
+      padding: 24px 32px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+    }
+
+    .tree-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 8px 0;
+      gap: 12px;
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    .tree-item.folder {
+      color: var(--accent-primary);
+    }
+
+    .tree-item.file {
+      color: var(--text-secondary);
+    }
+
+    .tree-item .icon {
+      flex-shrink: 0;
+    }
+
+    .tree-item .name {
+      flex-shrink: 0;
+    }
+
+    .tree-item .description {
+      color: var(--text-muted);
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .tree-children {
+      padding-left: 24px;
+      border-left: 1px solid var(--border-subtle);
+      margin-left: 8px;
+    }
+
+    /* Quick Start Section */
+    .quickstart-section {
+      padding: 160px 0;
+      background: var(--bg-deep);
+    }
+
+    .install-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .install-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 32px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .install-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .install-step {
+      width: 36px;
+      height: 36px;
+      background: var(--gradient-hero);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .install-header h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .install-code {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .install-code code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-primary);
+      word-break: break-all;
+      white-space: pre-wrap;
+    }
+
+    .install-note {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .what-gets-copied {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .what-gets-copied h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .copied-structure {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: left;
+    }
+
+    .copied-structure pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin: 0;
+      white-space: pre;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 160px 0;
+      text-align: center;
+    }
+
+    .cta-card {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--gradient-card);
+      border: 1px solid var(--border-accent);
+      border-radius: 32px;
+      padding: 80px 60px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+    }
+
+    .cta-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .cta-card p {
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      margin-bottom: 40px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Footer */
+    footer {
+      padding: 60px 0;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Magnetic buttons */
+    .magnetic-wrap {
+      display: inline-block;
+    }
+
+    /* Stats counter */
+    .stats-section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-item {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    /* Marquee */
+    .marquee-section {
+      padding: 40px 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .marquee {
+      display: flex;
+      gap: 60px;
+      animation: marquee 30s linear infinite;
+    }
+
+    .marquee-item {
+      flex-shrink: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .marquee-item .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom cursor -->
+  <div class="custom-cursor">
+    <div class="custom-cursor-inner"></div>
+  </div>
+  <!-- Cursor follower (glow) -->
+  <div class="cursor-follower"></div>
+
+  <!-- Ambient Background -->
+  <div class="ambient-bg">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">⚡</div>
+        <span class="nav-logo-text">Claude Code Mastery</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#principles">Principles</a></li>
+        <li><a href="#deep-dive">Deep Dive</a></li>
+        <li><a href="#template">Template</a></li>
+        <li><a href="#quickstart">Quick Start</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Based on official Anthropic team practices
+        </div>
+        <h1>
+          <span class="line"><span class="line-inner">Master <span class="gradient-text">Claude Code</span></span></span>
+          <span class="line"><span class="line-inner">Like the Creators</span></span>
+        </h1>
+        <p class="hero-subtitle">
+          A comprehensive guide to maximizing your productivity with Claude Code. 
+          Learn the exact strategies used by Boris Cherny and the Anthropic team 
+          to achieve 10x development velocity.
+        </p>
+        <div class="hero-cta">
+          <div class="magnetic-wrap">
+            <a href="#principles" class="btn btn-primary">
+              Explore Principles
+              <span>→</span>
+            </a>
+          </div>
+          <div class="magnetic-wrap">
+            <a href="#template" class="btn btn-secondary">
+              View Template Files
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="arrow"></div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <section class="marquee-section">
+    <div class="marquee">
+      <div class="marquee-item"><span class="dot"></span>Parallel Workflows</div>
+      <div class="marquee-item"><span class="dot"></span>Plan Mode</div>
+      <div class="marquee-item"><span class="dot"></span>CLAUDE.md Memory</div>
+      <div class="marquee-item"><span class="dot"></span>Custom Skills</div>
+      <div class="marquee-item"><span class="dot"></span>MCP Integrations</div>
+      <div class="marquee-item"><span class="dot"></span>Subagents</div>
+      <div class="marquee-item"><span class="dot"></span>Session Evaluation</div>
+      <div class="marquee-item"><span class="dot"></span>Context Efficiency</div>
+      <div class="marquee-item"><span class="dot"></span>Parallel Workflows</div>
+      <div class="marquee-item"><span class="dot"></span>Plan Mode</div>
+      <div class="marquee-item"><span class="dot"></span>CLAUDE.md Memory</div>
+      <div class="marquee-item"><span class="dot"></span>Custom Skills</div>
+      <div class="marquee-item"><span class="dot"></span>MCP Integrations</div>
+      <div class="marquee-item"><span class="dot"></span>Subagents</div>
+      <div class="marquee-item"><span class="dot"></span>Session Evaluation</div>
+      <div class="marquee-item"><span class="dot"></span>Context Efficiency</div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" data-value="10">0</div>
+          <div class="stat-label">Core Principles</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-value="5">0</div>
+          <div class="stat-label">Parallel Sessions</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-value="10">0</div>
+          <div class="stat-label">x Productivity</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-value="100">0</div>
+          <div class="stat-label">% Best Practices</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy Section -->
+  <section class="philosophy" id="philosophy">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Core Philosophy</p>
+        <h2 class="section-title">
+          <span class="word"><span class="word-inner">The</span></span>
+          <span class="word"><span class="word-inner">Mental</span></span>
+          <span class="word"><span class="word-inner">Model</span></span>
+        </h2>
+        <p class="section-description">
+          Before diving into specific techniques, understand the fundamental principles 
+          that make Claude Code effective. These aren't just tips—they're a paradigm shift 
+          in how you interact with AI.
+        </p>
+      </div>
+
+      <div class="philosophy-grid">
+        <div class="philosophy-card">
+          <div class="philosophy-icon">🧠</div>
+          <h3>Context is Currency</h3>
+          <p>
+            Claude's context window is finite. Every token matters. The most productive 
+            developers treat context like a precious resource, carefully curating what 
+            information Claude sees at any moment.
+          </p>
+        </div>
+
+        <div class="philosophy-card">
+          <div class="philosophy-icon">📐</div>
+          <h3>Planning Compounds</h3>
+          <p>
+            Time invested in planning has exponential returns. A clear, detailed plan 
+            allows Claude to execute in a single pass. Vague instructions lead to 
+            iteration loops that waste context and time.
+          </p>
+        </div>
+
+        <div class="philosophy-card">
+          <div class="philosophy-icon">🔄</div>
+          <h3>Memory is Momentum</h3>
+          <p>
+            Claude doesn't remember between sessions. Your CLAUDE.md file is the 
+            persistent memory. Every correction you don't document is a mistake 
+            you'll repeat forever.
+          </p>
+        </div>
+
+        <div class="philosophy-card">
+          <div class="philosophy-icon">⚡</div>
+          <h3>Parallelism is Power</h3>
+          <p>
+            Sequential thinking limits throughput. Multiple Claude sessions working 
+            on different tasks multiply your output. Think of each worktree as an 
+            additional developer on your team.
+          </p>
+        </div>
+
+        <div class="philosophy-card">
+          <div class="philosophy-icon">🎯</div>
+          <h3>Specificity Wins</h3>
+          <p>
+            Vague prompts get vague results. The more specific your instructions, 
+            the more accurate the output. Challenge Claude. Set acceptance criteria. 
+            Make it prove its work.
+          </p>
+        </div>
+
+        <div class="philosophy-card">
+          <div class="philosophy-icon">🔧</div>
+          <h3>Automation Accumulates</h3>
+          <p>
+            Every task you do more than once should become a skill or command. 
+            Your investment in automation compounds over every future project. 
+            Build your toolkit relentlessly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles Section -->
+  <section class="principles" id="principles">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">The 10 Principles</p>
+        <h2 class="section-title">
+          <span class="word"><span class="word-inner">Battle-Tested</span></span>
+          <span class="word"><span class="word-inner">Strategies</span></span>
+        </h2>
+        <p class="section-description">
+          These principles come directly from the Claude Code team at Anthropic. 
+          Each one has been refined through thousands of hours of real-world usage.
+        </p>
+      </div>
+
+      <!-- Principle 1 -->
+      <div class="principle-item">
+        <div class="principle-content">
+          <div class="principle-number">01</div>
+          <h3>Do More in Parallel</h3>
+          <p class="lead">
+            Spin up 3-5 git worktrees at once, each running its own Claude session. 
+            This is the single biggest productivity unlock from the team.
+          </p>
+          <div class="theory">
+            <p class="theory-label">💡 Why This Works</p>
+            <p>
+              Claude sessions are stateful and focused. By isolating different tasks 
+              into separate worktrees, you prevent context contamination and allow 
+              each Claude instance to maintain deep focus on its specific problem.
+            </p>
+          </div>
+        </div>
+        <div class="principle-visual">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">Terminal — worktrees</span>
+          </div>
+          <div class="terminal-body">
+            <span class="comment"># Create a worktree for a feature</span><br>
+            <span class="command">$ git worktree add</span> .claude/worktrees/auth origin/main<br><br>
+            <span class="comment"># Start Claude in that worktree</span><br>
+            <span class="command">$ cd</span> .claude/worktrees/auth <span class="command">&&</span> claude<br><br>
+            <span class="output">Claude Code v2.1.29</span><br>
+            <span class="output">Opus 4.5 · Claude Enterprise</span><br><br>
+            <span class="highlight">›</span> <span class="typed-text"></span><span class="typing-cursor"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Principle 2 -->
+      <div class="principle-item">
+        <div class="principle-content">
+          <div class="principle-number">02</div>
+          <h3>Start in Plan Mode</h3>
+          <p class="lead">
+            Pour your energy into the plan so Claude can 1-shot the implementation. 
+            One person has Claude write the plan, then spins up a second Claude to review it.
+          </p>
+          <div class="theory">
+            <p class="theory-label">💡 Why This Works</p>
+            <p>
+              Plan mode forces deliberate thinking before action. By separating planning 
+              from execution, you catch architectural issues early when they're cheap to fix.
+            </p>
+          </div>
+        </div>
+        <div class="principle-visual">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">Terminal — plan mode</span>
+          </div>
+          <div class="terminal-body">
+            <span class="output">Claude Code v2.1.29</span><br>
+            <span class="output">Opus 4.5 · Claude Enterprise</span><br><br>
+            <span class="highlight">›</span> "refactor cli.tsx to..."<br><br>
+            <span class="command">▌▌ plan mode on</span> (shift+Tab to cycle)<br><br>
+            <span class="comment"># Claude creates a detailed plan</span><br>
+            <span class="comment"># before executing any changes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Principle 3 -->
+      <div class="principle-item">
+        <div class="principle-content">
+          <div class="principle-number">03</div>
+          <h3>Invest in CLAUDE.md</h3>
+          <p class="lead">
+            After every correction, end with: "Update your CLAUDE.md so you don't make 
+            that mistake again." Claude is eerily good at writing rules for itself.
+          </p>
+          <div class="theory">
+            <p class="theory-label">💡 Why This Works</p>
+            <p>
+              CLAUDE.md is read at the start of every session. It's your project's 
+              persistent memory. Without it, you'll teach Claude the same lessons repeatedly.
+            </p>
+          </div>
+        </div>
+        <div class="principle-visual">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">Memory files</span>
+          </div>
+          <div class="terminal-body">
+            <span class="output">Memory files · /memory</span><br>
+            <span class="output">├── ~/.claude/CLAUDE.md: 76 tokens</span><br>
+            <span class="output">└── CLAUDE.md: 4k tokens</span><br><br>
+            <span class="comment"># Your project CLAUDE.md contains:</span><br>
+            <span class="highlight">- Project-specific rules</span><br>
+            <span class="highlight">- Common mistakes to avoid</span><br>
+            <span class="highlight">- Architectural decisions</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Principle 4-10 abbreviated for space -->
+      <div class="principle-item">
+        <div class="principle-content">
+          <div class="principle-number">04</div>
+          <h3>Create Your Own Skills</h3>
+          <p class="lead">
+            If you do something more than once a day, turn it into a skill or command. 
+            Build a /techdebt slash command to find and kill duplicated code.
+          </p>
+          <div class="theory">
+            <p class="theory-label">💡 Why This Works</p>
+            <p>
+              Skills are reusable knowledge packages. They encode not just what to do, 
+              but how to do it well. Commit skills to git and share across projects.
+            </p>
+          </div>
+        </div>
+        <div class="principle-visual">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">.claude/skills/techdebt/SKILL.md</span>
+          </div>
+          <div class="terminal-body">
+            <span class="highlight"># /techdebt</span><br><br>
+            <span class="output">Scan the codebase for:</span><br>
+            <span class="output">- Exact duplicates</span><br>
+            <span class="output">- Near duplicates</span><br>
+            <span class="output">- Dead code</span><br>
+            <span class="output">- TODO/FIXME comments</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle-item">
+        <div class="principle-content">
+          <div class="principle-number">05</div>
+          <h3>Let Claude Fix Bugs</h3>
+          <p class="lead">
+            Enable the Slack MCP, paste a bug thread into Claude, and just say "fix." 
+            Or say "Go fix the failing CI tests." Don't micromanage how.
+          </p>
+          <div class="theory">
+            <p class="theory-label">💡 Why This Works</p>
+            <p>
+              Claude excels at debugging. By connecting MCPs like Slack, you eliminate 
+              context switching. The bug report, discussion, and fix all happen in one place.
+            </p>
+          </div>
+        </div>
+        <div class="principle-visual">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">Terminal — MCP tools</span>
+          </div>
+          <div class="terminal-body">
+            <span class="highlight">›</span> fix this https://slack.com/archives/...<br><br>
+            <span class="command">● slack - search_public (MCP)</span><br>
+            <span class="output">  Searching messages in public Slack...</span><br><br>
+            <span class="comment"># Zero context switching required</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle-item">
+        <div class="principle-content">
+          <div class="principle-number">06</div>
+          <h3>Level Up Your Prompting</h3>
+          <p class="lead">
+            Challenge Claude. Say "Grill me on these changes and don't make a PR 
+            until I pass your test." Make Claude be your reviewer.
+          </p>
+          <div class="theory">
+            <p class="theory-label">💡 Why This Works</p>
+            <p>
+              Positioning Claude as a critical reviewer activates different analysis. 
+              Claude will look for edge cases, potential bugs, and missing tests.
+            </p>
+          </div>
+        </div>
+        <div class="principle-visual">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">Power prompts</span>
+          </div>
+          <div class="terminal-body">
+            <span class="comment"># Make Claude your reviewer</span><br>
+            <span class="highlight">"Grill me on these changes"</span><br><br>
+            <span class="comment"># Demand proof</span><br>
+            <span class="highlight">"Prove to me this works"</span><br><br>
+            <span class="comment"># Compare approaches</span><br>
+            <span class="highlight">"Diff behavior between branches"</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle-item">
+        <div class="principle-content">
+          <div class="principle-number">07</div>
+          <h3>Terminal & Environment</h3>
+          <p class="lead">
+            The team loves Ghostty! Use /statusline to customize your status bar 
+            to always show context usage and current git branch.
+          </p>
+          <div class="theory">
+            <p class="theory-label">💡 Why This Works</p>
+            <p>
+              Context visibility is crucial. When you can see how much context 
+              you're using, you make better decisions about when to start fresh.
+            </p>
+          </div>
+        </div>
+        <div class="principle-visual">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">Ghostty — optimized</span>
+          </div>
+          <div class="terminal-body">
+            <span class="highlight">Ghostty terminal</span><br>
+            <span class="output">- Synchronized rendering</span><br>
+            <span class="output">- 24-bit color support</span><br>
+            <span class="output">- Proper unicode</span><br><br>
+            <span class="comment"># Statusline shows:</span><br>
+            <span class="output">Context: 45% | main | 12m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle-item">
+        <div class="principle-content">
+          <div class="principle-number">08</div>
+          <h3>Use Subagents</h3>
+          <p class="lead">
+            Append "use subagents" to any request where you want Claude to throw 
+            more compute at the problem. Keep your main context clean.
+          </p>
+          <div class="theory">
+            <p class="theory-label">💡 Why This Works</p>
+            <p>
+              Subagents run in isolated contexts. They can explore and return summaries 
+              without polluting your main session's context.
+            </p>
+          </div>
+        </div>
+        <div class="principle-visual">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">Terminal — subagents</span>
+          </div>
+          <div class="terminal-body">
+            <span class="highlight">›</span> use 5 subagents to explore<br><br>
+            <span class="command">● Running 5 Explore agents...</span><br>
+            <span class="output">├─ Entry points · 10 tools</span><br>
+            <span class="output">├─ Components · 14 tools</span><br>
+            <span class="output">├─ State management · 13 tools</span><br>
+            <span class="output">└─ Testing · 13 tools</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle-item">
+        <div class="principle-content">
+          <div class="principle-number">09</div>
+          <h3>Data & Analytics</h3>
+          <p class="lead">
+            Ask Claude to use the "bq" CLI to pull and analyze metrics on the fly. 
+            Build a BigQuery skill and use it across all projects.
+          </p>
+          <div class="theory">
+            <p class="theory-label">💡 Why This Works</p>
+            <p>
+              Data-driven decisions require data access. Claude can write SQL, 
+              execute queries, and interpret results without leaving your IDE.
+            </p>
+          </div>
+        </div>
+        <div class="principle-visual">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">Terminal — BigQuery</span>
+          </div>
+          <div class="terminal-body">
+            <span class="highlight">›</span> How many users signed up?<br><br>
+            <span class="command">$ bq query</span> --use_legacy_sql=false<br>
+            <span class="output">  'SELECT COUNT(*) FROM users</span><br>
+            <span class="output">   WHERE created_at >= ...'</span><br><br>
+            <span class="highlight">Result: 1,247 new users</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle-item">
+        <div class="principle-content">
+          <div class="principle-number">10</div>
+          <h3>Learning with Claude</h3>
+          <p class="lead">
+            Enable "Explanatory" output style in /config to have Claude explain 
+            the *why* behind its changes. Generate visual HTML presentations.
+          </p>
+          <div class="theory">
+            <p class="theory-label">💡 Why This Works</p>
+            <p>
+              When Claude explains its reasoning, you learn patterns you can apply 
+              independently. This transforms Claude from code generator into mentor.
+            </p>
+          </div>
+        </div>
+        <div class="principle-visual">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">config — output styles</span>
+          </div>
+          <div class="terminal-body">
+            <span class="comment"># In /config, set:</span><br><br>
+            <span class="highlight">outputStyle: "explanatory"</span><br><br>
+            <span class="comment"># Claude now explains:</span><br>
+            <span class="output">- Why it chose this approach</span><br>
+            <span class="output">- What alternatives exist</span><br>
+            <span class="output">- Trade-offs considered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deep Dive Section -->
+  <section class="deep-dive" id="deep-dive">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Deep Dive</p>
+        <h2 class="section-title">
+          <span class="word"><span class="word-inner">Advanced</span></span>
+          <span class="word"><span class="word-inner">Techniques</span></span>
+        </h2>
+        <p class="section-description">
+          Explore the nuances of each principle with detailed explanations 
+          and real-world examples.
+        </p>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h4><span>🔀</span> Worktree Workflow Patterns</h4>
+            <div class="accordion-toggle">+</div>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <h5>The Multi-Track Pattern</h5>
+              <p>
+                Keep 3-5 worktrees active for different work streams: one for the current 
+                feature, one for bug fixes, one for refactoring, and one for exploration.
+              </p>
+              <h5>Worktree Naming Convention</h5>
+              <ul>
+                <li><code>.claude/worktrees/feat-auth</code> — Feature development</li>
+                <li><code>.claude/worktrees/fix-login-bug</code> — Bug fixes</li>
+                <li><code>.claude/worktrees/refactor-api</code> — Refactoring</li>
+                <li><code>.claude/worktrees/explore-perf</code> — Investigation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h4><span>📋</span> Plan Mode Mastery</h4>
+            <div class="accordion-toggle">+</div>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <h5>The Two-Claude Pattern</h5>
+              <p>
+                Have Claude write the plan in one session, then spin up a second Claude 
+                to review it as a "staff engineer."
+              </p>
+              <h5>Plan Components</h5>
+              <ul>
+                <li>Problem statement and success criteria</li>
+                <li>Files that will be modified</li>
+                <li>Step-by-step implementation approach</li>
+                <li>Edge cases and error handling</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h4><span>🧠</span> CLAUDE.md Architecture</h4>
+            <div class="accordion-toggle">+</div>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <h5>Hierarchical Memory</h5>
+              <p>
+                Claude reads <code>~/.claude/CLAUDE.md</code> for global preferences 
+                and project-level <code>CLAUDE.md</code> for project-specific rules.
+              </p>
+              <h5>The Correction Loop</h5>
+              <p>
+                After every correction: "Update CLAUDE.md so you don't make that 
+                mistake again." This single habit compounds dramatically over time.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h4><span>📊</span> Session Evaluation Framework</h4>
+            <div class="accordion-toggle">+</div>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <h5>The Four Metrics</h5>
+              <ul>
+                <li><strong>Spec Stability (25%)</strong> — Did requirements change?</li>
+                <li><strong>First-Attempt Accuracy (25%)</strong> — Did it work first try?</li>
+                <li><strong>Code Quality (25%)</strong> — Is it production-ready?</li>
+                <li><strong>Context Efficiency (25%)</strong> — Was context used well?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h4><span>🤖</span> Subagent Strategies</h4>
+            <div class="accordion-toggle">+</div>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body">
+              <h5>When to Use Subagents</h5>
+              <ul>
+                <li>Exploring unfamiliar codebases</li>
+                <li>Running comprehensive test suites</li>
+                <li>Searching across many files</li>
+                <li>Tasks that would pollute main context</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Template Section -->
+  <section class="template-section" id="template">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Template Files</p>
+        <h2 class="section-title">
+          <span class="word"><span class="word-inner">Ready</span></span>
+          <span class="word"><span class="word-inner">to</span></span>
+          <span class="word"><span class="word-inner">Use</span></span>
+        </h2>
+        <p class="section-description">
+          This template includes everything you need to start a new project 
+          with Claude Code best practices built in.
+        </p>
+      </div>
+
+      <div class="file-tree">
+        <div class="file-tree-header">
+          <span>📁</span>
+          <h4>claude-code-template/</h4>
+        </div>
+        <div class="file-tree-body">
+          <div class="tree-item file">
+            <span class="icon">📄</span>
+            <span class="name">CLAUDE.md</span>
+            <span class="description">Project memory & guidelines</span>
+          </div>
+          <div class="tree-item file">
+            <span class="icon">📄</span>
+            <span class="name">README.md</span>
+            <span class="description">Setup instructions</span>
+          </div>
+          <div class="tree-item file">
+            <span class="icon">📄</span>
+            <span class="name">package.json</span>
+            <span class="description">npm scripts</span>
+          </div>
+          <div class="tree-item file">
+            <span class="icon">🌐</span>
+            <span class="name">index.html</span>
+            <span class="description">This guide</span>
+          </div>
+          <div class="tree-item folder">
+            <span class="icon">📁</span>
+            <span class="name">.claude/</span>
+          </div>
+          <div class="tree-children">
+            <div class="tree-item file">
+              <span class="icon">⚙️</span>
+              <span class="name">settings.json</span>
+              <span class="description">Claude Code config</span>
+            </div>
+            <div class="tree-item folder">
+              <span class="icon">📁</span>
+              <span class="name">skills/</span>
+            </div>
+            <div class="tree-children">
+              <div class="tree-item file">
+                <span class="icon">📄</span>
+                <span class="name">techdebt/SKILL.md</span>
+                <span class="description">Find duplicate code</span>
+              </div>
+              <div class="tree-item file">
+                <span class="icon">📄</span>
+                <span class="name">bigquery/SKILL.md</span>
+                <span class="description">Analytics queries</span>
+              </div>
+            </div>
+            <div class="tree-item folder">
+              <span class="icon">📁</span>
+              <span class="name">commands/</span>
+            </div>
+            <div class="tree-children">
+              <div class="tree-item file">
+                <span class="icon">📄</span>
+                <span class="name">evaluate-session.md</span>
+                <span class="description">Score sessions</span>
+              </div>
+            </div>
+            <div class="tree-item folder">
+              <span class="icon">📁</span>
+              <span class="name">worktrees/</span>
+              <span class="description">Parallel sessions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start Section -->
+  <section class="quickstart-section" id="quickstart">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Get Started</p>
+        <h2 class="section-title">
+          <span class="word"><span class="word-inner">One</span></span>
+          <span class="word"><span class="word-inner">Command</span></span>
+          <span class="word"><span class="word-inner">Setup</span></span>
+        </h2>
+        <p class="section-description">
+          Initialize any project with Claude Code best practices instantly.
+        </p>
+      </div>
+
+      <div class="install-steps">
+        <div class="install-card">
+          <div class="install-header">
+            <span class="install-step">1</span>
+            <h3>Install the Command</h3>
+          </div>
+          <div class="install-code">
+            <code>sudo ln -sf ~/santi_FAYA/Claude_Ideal_Model_Template/init-claude-project /usr/local/bin/init-claude</code>
+          </div>
+          <p class="install-note">Run once to make the command globally available</p>
+        </div>
+
+        <div class="install-card">
+          <div class="install-header">
+            <span class="install-step">2</span>
+            <h3>Use in Any Project</h3>
+          </div>
+          <div class="install-code">
+            <code>cd my-new-project && init-claude</code>
+          </div>
+          <p class="install-note">Copies CLAUDE.md and .claude/ directory (no landing page)</p>
+        </div>
+
+        <div class="install-card">
+          <div class="install-header">
+            <span class="install-step">3</span>
+            <h3>Customize & Go</h3>
+          </div>
+          <div class="install-code">
+            <code>Edit CLAUDE.md → Run claude</code>
+          </div>
+          <p class="install-note">Add your project details and start coding</p>
+        </div>
+      </div>
+
+      <div class="what-gets-copied">
+        <h4>What gets copied:</h4>
+        <div class="copied-structure">
+          <pre>
+your-project/
+├── CLAUDE.md              # Project memory (edit this!)
+├── .gitignore             # Standard ignores
+└── .claude/
+    ├── settings.json      # Claude Code config
+    ├── skills/
+    │   ├── techdebt/      # /techdebt command
+    │   └── bigquery/      # BigQuery analytics
+    ├── commands/
+    │   └── evaluate-session.md
+    └── worktrees/         # For parallel sessions</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <h2>Start Building Better</h2>
+        <p>
+          Copy this template to your next project and experience the 
+          productivity gains of the Anthropic team.
+        </p>
+        <div class="magnetic-wrap">
+          <a href="#quickstart" class="btn btn-primary">
+            Quick Start
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>
+        Based on tips by <a href="https://twitter.com/bcherny" target="_blank">Boris Cherny</a> 
+        and the Anthropic team.
+        <br>
+        Built for use with <a href="https://code.claude.com" target="_blank">Claude Code</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Register GSAP plugins
+    gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+    // Custom cursor + follower
+    const customCursor = document.querySelector('.custom-cursor');
+    const cursorFollower = document.querySelector('.cursor-follower');
+    let mouseX = 0, mouseY = 0;
+    let followerX = 0, followerY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      // Custom cursor follows instantly - no delay, using left/top to preserve rotation transform
+      customCursor.style.left = mouseX + 'px';
+      customCursor.style.top = mouseY + 'px';
+    });
+
+    // Glow follows with lag for trailing effect
+    gsap.ticker.add(() => {
+      followerX += (mouseX - followerX) * 0.1;
+      followerY += (mouseY - followerY) * 0.1;
+      gsap.set(cursorFollower, { x: followerX, y: followerY });
+    });
+
+    // Add hover effect for interactive elements - transforms + into x
+    const interactiveElements = document.querySelectorAll('a, button, .btn, .accordion-header, .magnetic-wrap, .philosophy-card, .nav-logo');
+    
+    interactiveElements.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        customCursor.classList.add('hovering');
+      });
+      el.addEventListener('mouseleave', () => {
+        customCursor.classList.remove('hovering');
+      });
+    });
+
+    // Ambient orbs parallax
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 30;
+      const y = (e.clientY / window.innerHeight - 0.5) * 30;
+      
+      gsap.to('.orb-1', { x: x, y: y, duration: 1, ease: 'power2.out' });
+      gsap.to('.orb-2', { x: -x * 0.8, y: -y * 0.8, duration: 1.2, ease: 'power2.out' });
+      gsap.to('.orb-3', { x: x * 0.5, y: y * 0.5, duration: 1.4, ease: 'power2.out' });
+    });
+
+    // Floating animation for orbs
+    gsap.to('.orb-1', {
+      y: '+=30',
+      duration: 4,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    gsap.to('.orb-2', {
+      y: '-=25',
+      duration: 5,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    gsap.to('.orb-3', {
+      scale: 1.1,
+      duration: 6,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    // Page load animation timeline
+    const loadTl = gsap.timeline({ defaults: { ease: 'power3.out' }});
+
+    loadTl
+      .to('nav', { y: 0, duration: 0.8, delay: 0.2 })
+      .to('.nav-links a', { y: 0, opacity: 1, stagger: 0.1, duration: 0.5 }, '-=0.4')
+      .to('.hero-badge', { opacity: 1, y: 0, duration: 0.6 }, '-=0.3')
+      .to('.hero h1 .line-inner', { y: 0, stagger: 0.15, duration: 0.8 }, '-=0.4')
+      .to('.hero-subtitle', { opacity: 1, y: 0, duration: 0.6 }, '-=0.4')
+      .to('.hero-cta .btn', { opacity: 1, y: 0, stagger: 0.1, duration: 0.5 }, '-=0.3')
+      .to('.scroll-indicator', { opacity: 1, duration: 0.5 }, '-=0.2');
+
+    // Scroll indicator bounce
+    gsap.to('.scroll-indicator .arrow::before', {
+      y: 4,
+      duration: 0.8,
+      repeat: -1,
+      yoyo: true,
+      ease: 'power1.inOut'
+    });
+
+    // Stats counter animation
+    const stats = document.querySelectorAll('.stat-item');
+    stats.forEach(stat => {
+      const numberEl = stat.querySelector('.stat-number');
+      const targetValue = parseInt(numberEl.dataset.value);
+      
+      ScrollTrigger.create({
+        trigger: stat,
+        start: 'top 80%',
+        onEnter: () => {
+          gsap.to(stat, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' });
+          gsap.to(numberEl, {
+            innerHTML: targetValue,
+            duration: 2,
+            snap: { innerHTML: 1 },
+            ease: 'power2.out'
+          });
+        }
+      });
+    });
+
+    // Philosophy cards stagger animation
+    ScrollTrigger.batch('.philosophy-card', {
+      start: 'top 85%',
+      onEnter: batch => {
+        gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          stagger: 0.15,
+          duration: 0.8,
+          ease: 'power3.out'
+        });
+      }
+    });
+
+    // Section headers animation
+    document.querySelectorAll('.section-header').forEach(header => {
+      const label = header.querySelector('.section-label');
+      const words = header.querySelectorAll('.word-inner');
+      const desc = header.querySelector('.section-description');
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: header,
+          start: 'top 80%'
+        }
+      });
+
+      tl.to(label, { opacity: 1, y: 0, duration: 0.5 })
+        .to(words, { y: 0, stagger: 0.1, duration: 0.6 }, '-=0.3')
+        .to(desc, { opacity: 1, y: 0, duration: 0.5 }, '-=0.2');
+    });
+
+    // Principle items animation
+    document.querySelectorAll('.principle-item').forEach((item, i) => {
+      const content = item.querySelector('.principle-content');
+      const visual = item.querySelector('.principle-visual');
+      const isEven = i % 2 === 1;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: item,
+          start: 'top 75%'
+        }
+      });
+
+      tl.from(content, {
+        opacity: 0,
+        x: isEven ? 50 : -50,
+        duration: 0.8,
+        ease: 'power3.out'
+      })
+      .from(visual, {
+        opacity: 0,
+        x: isEven ? -50 : 50,
+        duration: 0.8,
+        ease: 'power3.out'
+      }, '-=0.6');
+    });
+
+    // Typing animation for terminal
+    const typedTexts = ['implement user authentication'];
+    const typedElement = document.querySelector('.typed-text');
+    
+    if (typedElement) {
+      ScrollTrigger.create({
+        trigger: typedElement,
+        start: 'top 80%',
+        onEnter: () => {
+          gsap.to(typedElement, {
+            text: typedTexts[0],
+            duration: 2,
+            ease: 'none'
+          });
+        }
+      });
+    }
+
+    // Accordion items animation
+    ScrollTrigger.batch('.accordion-item', {
+      start: 'top 85%',
+      onEnter: batch => {
+        gsap.to(batch, {
+          opacity: 1,
+          x: 0,
+          stagger: 0.1,
+          duration: 0.6,
+          ease: 'power3.out'
+        });
+      }
+    });
+
+    // Accordion functionality
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.parentElement;
+        const wasActive = item.classList.contains('active');
+        
+        // Close all
+        document.querySelectorAll('.accordion-item').forEach(i => {
+          i.classList.remove('active');
+        });
+        
+        // Open clicked if wasn't active
+        if (!wasActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // File tree animation
+    ScrollTrigger.create({
+      trigger: '.file-tree',
+      start: 'top 80%',
+      onEnter: () => {
+        gsap.to('.file-tree', {
+          opacity: 1,
+          scale: 1,
+          duration: 0.8,
+          ease: 'power3.out'
+        });
+        
+        gsap.to('.tree-item', {
+          opacity: 1,
+          x: 0,
+          stagger: 0.05,
+          duration: 0.4,
+          delay: 0.3,
+          ease: 'power2.out'
+        });
+      }
+    });
+
+    // Install cards animation
+    ScrollTrigger.batch('.install-card', {
+      start: 'top 85%',
+      onEnter: batch => {
+        gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          stagger: 0.15,
+          duration: 0.6,
+          ease: 'power3.out'
+        });
+      }
+    });
+
+    // CTA card animation
+    ScrollTrigger.create({
+      trigger: '.cta-card',
+      start: 'top 80%',
+      onEnter: () => {
+        gsap.to('.cta-card', {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out'
+        });
+      }
+    });
+
+    // Magnetic button effect
+    document.querySelectorAll('.magnetic-wrap').forEach(wrap => {
+      const btn = wrap.querySelector('.btn');
+      
+      wrap.addEventListener('mousemove', (e) => {
+        const rect = wrap.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        gsap.to(btn, {
+          x: x * 0.3,
+          y: y * 0.3,
+          duration: 0.3,
+          ease: 'power2.out'
+        });
+      });
+      
+      wrap.addEventListener('mouseleave', () => {
+        gsap.to(btn, {
+          x: 0,
+          y: 0,
+          duration: 0.5,
+          ease: 'elastic.out(1, 0.5)'
+        });
+      });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          gsap.to(window, {
+            scrollTo: { y: target, offsetY: 80 },
+            duration: 1,
+            ease: 'power3.inOut'
+          });
+        }
+      });
+    });
+
+    // Hide scroll indicator on scroll
+    ScrollTrigger.create({
+      trigger: '.hero',
+      start: 'bottom 80%',
+      onEnter: () => {
+        gsap.to('.scroll-indicator', { opacity: 0, duration: 0.3 });
+      },
+      onLeaveBack: () => {
+        gsap.to('.scroll-indicator', { opacity: 1, duration: 0.3 });
+      }
+    });
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "description": "Claude Code project settings template",
+  "settings": {
+    "outputStyle": "explanatory",
+    "planModeDefault": false,
+    "autoApprove": {
+      "readOnly": true,
+      "safeCommands": ["npm test", "npm run lint", "git status", "git diff"]
+    }
+  },
+  "hooks": {
+    "onPermissionRequest": {
+      "description": "Route permission requests to Opus 4.5 for evaluation",
+      "enabled": false
+    },
+    "onSessionEnd": {
+      "description": "Run /techdebt and /evaluate-session",
+      "enabled": true
+    }
+  },
+  "mcpServers": {
+    "recommended": [
+      {
+        "name": "slack",
+        "description": "For bug threads and team communication",
+        "enabled": false
+      },
+      {
+        "name": "browser",
+        "description": "For testing web applications",
+        "enabled": true
+      },
+      {
+        "name": "bigquery",
+        "description": "For data and analytics queries",
+        "enabled": false
+      }
+    ]
+  },
+  "statusLine": {
+    "showContextUsage": true,
+    "showGitBranch": true,
+    "showSessionTime": true
+  }
+}

@@ -1,0 +1,40 @@
+#!/bin/bash
+
+# Claude Code Project Initializer
+# Copies the Claude Code best practices structure to your current directory
+
+TEMPLATE_DIR="$(dirname "$(realpath "$0")")"
+TARGET_DIR="${1:-.}"
+
+# Colors
+GREEN='\033[0;32m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+echo -e "${BLUE}Initializing Claude Code project structure...${NC}"
+
+# Create target directory if it doesn't exist
+mkdir -p "$TARGET_DIR"
+
+# Copy the essential files (excluding landing page files)
+cp "$TEMPLATE_DIR/CLAUDE.md" "$TARGET_DIR/"
+cp "$TEMPLATE_DIR/.gitignore" "$TARGET_DIR/" 2>/dev/null || true
+cp -r "$TEMPLATE_DIR/.claude" "$TARGET_DIR/"
+
+# Remove any landing page files that might have been copied
+rm -f "$TARGET_DIR/index.html" 2>/dev/null
+rm -f "$TARGET_DIR/package.json" 2>/dev/null
+
+echo -e "${GREEN}✓${NC} Copied CLAUDE.md"
+echo -e "${GREEN}✓${NC} Copied .claude/ directory"
+echo -e "  └── skills/techdebt"
+echo -e "  └── skills/bigquery"
+echo -e "  └── commands/evaluate-session"
+echo -e "  └── settings.json"
+echo -e "  └── worktrees/"
+echo ""
+echo -e "${BLUE}Next steps:${NC}"
+echo "  1. Edit CLAUDE.md with your project details"
+echo "  2. Run 'claude' to start"
+echo ""
+echo -e "${GREEN}Done!${NC}"
