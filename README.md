@@ -4,12 +4,25 @@ A comprehensive starter template for maximizing productivity with Claude Code, b
 
 ## Quick Start
 
-```bash
-# Start the landing page
-npm start
+### Option 1: Clone and Install Global Command
 
-# Or with live reload
-npm run dev
+```bash
+# Clone the repo
+git clone https://github.com/sanrasta/Claude_Best_Practices.git
+
+# Install the global command
+sudo ln -sf $(pwd)/Claude_Best_Practices/init-claude-project /usr/local/bin/init-claude
+
+# Now use in any project
+cd my-new-project
+init-claude
+```
+
+### Option 2: View the Landing Page
+
+```bash
+cd Claude_Best_Practices
+npm start
 ```
 
 Then open http://localhost:3000
